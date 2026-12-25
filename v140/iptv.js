@@ -136,21 +136,22 @@ var IPTV = (function () {
   function hlsUrl(u) { var m = /^(https?:\/\/[^\/]+)\/(?:live\/)?([^\/?]+)\/([^\/?]+)\/(\d+)(?:\.ts)?$/i.exec(u); return m ? m[1] + '/live/' + m[2] + '/' + m[3] + '/' + m[4] + '.m3u8' : u; }
   function native(u, c) { video.src = u; var p = video.play(); if (p && p.catch) p.catch(function (e) { if (playing === c && e.name === 'NotAllowedError') state('Press OK to start'); }); }
   /* a free channel often has more than one link: when one fails or stays silent, try the next */
-  var slowT = 0;
+  var slowT = 0, stallT = 0, mark = 0;
   function another(c) { if (c !== playing || !c.urls || c.at + 1 >= c.urls.length || list[ci] !== c) return false; c.at++; play(false, true); return true; }
   function dead(c) { if (c !== playing || another(c)) return; clearTimeout(slowT); c.bad = true; state(c.urls ? 'This channel is offline right now, or blocked here. Try another one.' : 'This channel did not play here. It may be offline, or need the TV.'); paint(); }
   function play(keep, next) {
     var c = list[ci]; if (!c) return; if (c.off) { state('Free channels play on your TV. This preview can\u2019t reach them.'); $('ipArt').style.display = 'none'; return; }
-    if (!next) c.at = 0; var u = c.urls ? c.urls[c.at] : hlsUrl(c.url), tv = /Tizen/i.test(navigator.userAgent), direct = /\.(mp4|webm|mkv)(\?|$)/i.test(u); drop(); playing = c; $('ipArt').style.display = 'none'; clearTimeout(slowT); c.bad = false; state('Loading ' + c.n + '…');
+    if (!next) c.at = 0; var u = c.urls ? c.urls[c.at] : hlsUrl(c.url), tv = /Tizen/i.test(navigator.userAgent), direct = /\.(mp4|webm|mkv)(\?|$)/i.test(u); drop(); playing = c; $('ipArt').style.display = 'none'; clearTimeout(slowT); clearTimeout(stallT); mark = 0; c.bad = false; state('Loading ' + c.n + '…');
     $('ipBName').textContent = c.n; $('ipBNow').textContent = c.g; $('ipName').textContent = c.sub || c.n; $('ipNow').textContent = c.sub ? c.n : c.g; $('ipNext').textContent = ''; guide(c);
     if (!tv && !direct && window.Hls && Hls.isSupported()) {
-      var h = hls = new Hls({ maxBufferLength: 20 }), tries = 0; h.loadSource(u); h.attachMedia(video); h.on(Hls.Events.MANIFEST_PARSED, function () { var p = video.play(); if (p && p.catch) p.catch(function () {}); });
+      var h = hls = new Hls({ startLevel: 0, maxBufferLength: 10, manifestLoadingTimeOut: 8000, manifestLoadingMaxRetry: 1, levelLoadingTimeOut: 8000, fragLoadingTimeOut: 12000 }), tries = 0; h.loadSource(u); h.attachMedia(video); h.on(Hls.Events.MANIFEST_PARSED, function () { var p = video.play(); if (p && p.catch) p.catch(function () {}); });
       h.on(Hls.Events.ERROR, function (_, e) { if (!e.fatal || h !== hls) return; if (e.type === Hls.ErrorTypes.MEDIA_ERROR && tries++ < 2) return h.recoverMediaError(); h.destroy(); hls = null; native(u, c); });
     } else native(u, c);
-    slowT = setTimeout(function () { if (c === playing && !video.currentTime) { drop(); dead(c); } }, 20000); if (keep) banner(); paint();
+    slowT = setTimeout(function () { if (c === playing && !video.currentTime) { drop(); dead(c); } }, 8000); if (keep) banner(); paint();
   }
-  video.addEventListener('playing', function () { clearTimeout(slowT); state(''); });
-  video.addEventListener('waiting', function () { if (playing) state('Buffering…'); });
+  video.addEventListener('playing', function () { clearTimeout(slowT); clearTimeout(stallT); state(''); });
+  video.addEventListener('timeupdate', function () { if (video.currentTime > mark + 0.1) { clearTimeout(stallT); mark = video.currentTime; } });
+  video.addEventListener('waiting', function () { if (!playing) return; state('Buffering…'); clearTimeout(stallT); mark = video.currentTime; stallT = setTimeout(function () { if (playing && video.currentTime <= mark + 0.1) { drop(); dead(playing); } }, 10000); });
   video.addEventListener('error', function () { if (playing && video.getAttribute('src')) dead(playing); });
   function text(b) { try { return decodeURIComponent(escape(atob(b || ''))); } catch (e) { return b || ''; } }
   function guide(c) {
