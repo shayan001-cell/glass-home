@@ -4,6 +4,7 @@ A glass-style home screen for Samsung TVs, built as a [TizenBrew](https://github
 
 - Clock, prayer times with an alert and azan, detailed weather, headlines by topic, markets and Bitcoin
 - Tiles that open your streaming apps, an IPTV player, and six original arcade games for the remote or a controller
+- Free channels: names and links are read live from [iptv-org](https://github.com/iptv-org/iptv), a public community list. This project does not run, check or store any stream
 - Photos that change every five minutes and follow the season, with snow, rain, leaves or sunlight drawn over them
 
 ## Install

@@ -41,6 +41,26 @@ Unsplash photos are used under the [Unsplash License](https://unsplash.com/licen
 - `h6.jpg` Pool house. Salman Saqib, Unsplash
 - `h7.jpg` Dubai at night. ZQ Lee, Unsplash
 - `h8.jpg` Dubai at sunrise. David Rodrigo, Unsplash
+- `v1.jpg` Badshahi Mosque, Lahore. Haris Khan, Unsplash
+- `v2.jpg` Badshahi minaret. Nouman Younas, Unsplash
+- `v3.jpg` Hunza Valley. Sabeer Darr, Unsplash
+- `v4.jpg` City lights from above. Tahamie Farooqui, Unsplash
+- `v5.jpg` Vancouver. Anthony Maw, Unsplash
+- `v6.jpg` Montreal at dusk. Marc-Olivier Jodoin, Unsplash
+- `v7.jpg` Parliament Hill, Ottawa. Benoit Debaix, Unsplash
+- `v8.jpg` Canadian flag, Ottawa. Jason Hafso, Unsplash
+- `v9.jpg` Calgary at night. Ahmed Zalabany, Unsplash
+- `va.jpg` Stadium at night. Mario Klassen, Unsplash
+- `vb.jpg` Match day. Vienna Reyes, Unsplash
+- `vc.jpg` Cinema light. Rafi Mohammed, Unsplash
+- `vd.jpg` Red cinema seats. Felix Mooneeram, Unsplash
+- `ve.jpg` Concert crowd. Yvette de Wit, Unsplash
+- `vf.jpg` Stage lights. Nainoa Shizuru, Unsplash
+- `vg.jpg` Sheikh Zayed Grand Mosque. David Rodrigo, Unsplash
+- `vh.jpg` Tower Bridge, London. Charles Postiaux, Unsplash
+- `vi.jpg` Taj Mahal. Rowan Heuvel, Unsplash
+- `vj.jpg` Fresh cooking. Maarten van den Heuvel, Unsplash
+- `vk.jpg` Quiet church. John Towner, Unsplash
 - `k1.jpg` Biscuit and Mochi: snowy night
 - `k2.jpg` Biscuit and Mochi: balloon day
 - `k3.jpg` Biscuit and Mochi: city rooftop
@@ -72,6 +92,7 @@ Unsplash photos are used under the [Unsplash License](https://unsplash.com/licen
 - 3D weather icons: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji), Copyright (c) Microsoft Corporation, MIT License
 - App marks: [Simple Icons](https://github.com/simple-icons/simple-icons), CC0 1.0. App names and logos belong to their owners, who are not connected to this project.
 - [hls.js](https://github.com/video-dev/hls.js), Copyright (c) Dailymotion, Apache License 2.0
+- Free channel names, categories and lists: [iptv-org](https://github.com/iptv-org/iptv), CC0 1.0. Channel names and logos belong to their owners. Stream links are read live from iptv-org and are not stored here.
 - Weather data: [Open-Meteo](https://open-meteo.com), CC BY 4.0. Bitcoin price: [CoinGecko](https://www.coingecko.com).
 - Opening apps through the TV's own app address, and the known app IDs, follow [tvhome](https://github.com/ottomansky/tvhome) and [tizen-tvhome](https://github.com/kingstonbenjamin/tizen-tvhome), both MIT.
 
