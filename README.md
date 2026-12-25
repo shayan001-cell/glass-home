@@ -3,7 +3,7 @@
 A glass-style home screen for Samsung TVs, built as a [TizenBrew](https://github.com/reisxd/TizenBrew) app module. Made for a 2019 QLED (Tizen 5.0).
 
 - Clock, prayer times with an alert and azan, detailed weather, headlines by topic, markets and Bitcoin
-- Tiles that open your streaming apps, an IPTV player, and four original arcade games for the remote or a controller
+- Tiles that open your streaming apps, an IPTV player, and six original arcade games for the remote or a controller
 - Photos that change every five minutes and follow the season, with snow, rain, leaves or sunlight drawn over them
 
 ## Install

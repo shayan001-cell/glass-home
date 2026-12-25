@@ -27,6 +27,24 @@ Unsplash photos are used under the [Unsplash License](https://unsplash.com/licen
 - `n1.jpg` Toronto at night. Roberto Nickson, Unsplash
 - `n2.jpg` New York at dusk. Jonas Brief, Unsplash
 - `n3.jpg` Blue skyline. Diane Picchiottino, Unsplash
+- `d1.jpg` Road to the peak. Nathan Anderson, Unsplash
+- `d2.jpg` Evening drive. Thyler Voss, Unsplash
+- `d3.jpg` Alpine pass. Edoardo Cuoghi, Unsplash
+- `d4.jpg` Canyon at sunset. Chris Saran, Unsplash
+- `d5.jpg` Cliff road. Ahmet Yüksek, Unsplash
+- `d6.jpg` Hairpin from above. Karsten Winegeart, Unsplash
+- `h1.jpg` Rooftop pool at dusk. Aalo Lens, Unsplash
+- `h2.jpg` Marina Bay, Singapore. Jack Brind, Unsplash
+- `h3.jpg` Santorini lights. James Ting, Unsplash
+- `h4.jpg` Santorini sunset. Xiaoqian Shen, Unsplash
+- `h5.jpg` Glass villa at night. Arthur Baudry, Unsplash
+- `h6.jpg` Pool house. Salman Saqib, Unsplash
+- `h7.jpg` Dubai at night. ZQ Lee, Unsplash
+- `h8.jpg` Dubai at sunrise. David Rodrigo, Unsplash
+- `k1.jpg` Biscuit and Mochi: snowy night
+- `k2.jpg` Biscuit and Mochi: balloon day
+- `k3.jpg` Biscuit and Mochi: city rooftop
+- `k4.jpg` Biscuit and Mochi: fall park
 - `w1.jpg` Lakeside cabin. Ian Keefe, Unsplash
 - `w2.jpg` Snowy forest road. Krists Luhaers, Unsplash
 - `w3.jpg` Alpine village at night. Berny Steiner, Unsplash
