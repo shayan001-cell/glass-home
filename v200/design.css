@@ -1,0 +1,118 @@
+/* Glass Home 2.0 design layer. Loaded after the base styles in index.html.
+   Rules of the system:
+   - Photo first: the upper two thirds stay open, everything you can act on sits in the lower third.
+   - One type family, three weights: 200 for big numerals, 600 for reading, 700 for labels. Nothing under 20px (read from 3 m).
+   - One glass recipe, one focus recipe, an 8px rhythm, 80px side margins.
+   - Colour never carries meaning alone: up/down has an arrow, the next prayer has a filled chip.
+   - Still the TV's 2017 engine: no inset, flex gap, aspect-ratio or backdrop-filter. Motion is transform and opacity only. */
+
+/* ── tokens ── */
+#stage { --ink: #0d1020; --up: #6ee7a4; --down: #ff8d9b; --rim: rgba(255,255,255,.34); --soft: rgba(255,255,255,.72); }
+
+/* ── the picture ── */
+#shade { background:
+  radial-gradient(ellipse 900px 460px at 100% 14%, rgba(5,7,16,.5) 0%, rgba(5,7,16,0) 100%),
+  radial-gradient(ellipse 820px 460px at 0% 14%, rgba(5,7,16,.42) 0%, rgba(5,7,16,0) 100%),
+  linear-gradient(180deg, rgba(5,7,16,.46) 0%, rgba(5,7,16,.16) 22%, rgba(5,7,16,0) 38%, rgba(5,7,16,0) 46%, rgba(5,7,16,.34) 62%, rgba(5,7,16,.66) 100%),
+  linear-gradient(90deg, rgba(5,7,16,.22) 0%, rgba(5,7,16,0) 30%, rgba(5,7,16,0) 70%, rgba(5,7,16,.22) 100%); }
+
+/* ── glass: thinner rim, deeper tint so text passes contrast on any photo ── */
+.glass { border-radius: 40px; box-shadow: 0 24px 64px rgba(0,0,0,.3), 0 2px 6px rgba(0,0,0,.18); }
+.glass > .g3 { background: linear-gradient(165deg, rgba(255,255,255,.2) 0%, rgba(255,255,255,.05) 22%, rgba(255,255,255,0) 60%, rgba(255,255,255,.07) 100%), rgba(13,16,32,.44);
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,.5), inset -1px -1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.1), inset 0 0 30px rgba(255,255,255,.05); }
+.glass.deep > .g3 { background: linear-gradient(165deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.04) 20%, rgba(255,255,255,0) 70%, rgba(255,255,255,.06) 100%), rgba(11,14,28,.58); }
+
+/* ── focus: one recipe everywhere ── */
+.w { transition: transform .32s cubic-bezier(.2,.85,.25,1.15), box-shadow .32s ease, opacity .35s; }
+.w.f { transform: scale(1.03); }
+.f.tile, .w.f, .set.f, .pc.f { box-shadow: 0 0 0 3px #fff, 0 0 0 9px rgba(255,255,255,.14), 0 0 60px var(--acc), 0 30px 60px rgba(0,0,0,.45); }
+
+/* ── up and down chips: tinted, with an arrow ── */
+.pill { font-weight: 700; background: rgba(110,231,164,.16); color: var(--up); box-shadow: inset 0 0 0 1px rgba(110,231,164,.28); }
+.pill:before { content: ""; display: inline-block; width: 0; height: 0; margin-right: 7px; vertical-align: 2px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 9px solid var(--up); }
+.pill.dn { background: rgba(255,141,155,.16); color: var(--down); box-shadow: inset 0 0 0 1px rgba(255,141,155,.3); }
+.pill.dn:before { border-bottom: 0; border-top: 9px solid var(--down); }
+.pill.was { background: rgba(255,255,255,.14); color: #fff; box-shadow: none; } .pill.was:before { display: none; }
+
+/* ── top line: date on the left, markets on the right ── */
+#clock { left: 80px; top: 50px; text-shadow: 0 2px 44px rgba(0,0,0,.5), 0 1px 3px rgba(0,0,0,.28); }
+#date { font-size: 22px; font-weight: 700; line-height: 56px; letter-spacing: 3.2px; text-transform: uppercase; opacity: .92; }
+#time { font-size: 208px; font-weight: 200; letter-spacing: -8px; line-height: 1; margin: 2px 0 0 -12px; }
+#time small { font-size: 40px; font-weight: 400; letter-spacing: 1px; margin-left: 18px; text-transform: uppercase; opacity: .9; }
+#mk { left: 640px; top: 50px; width: 1200px; height: 56px; border-radius: 28px; box-shadow: 0 12px 34px rgba(0,0,0,.22); }
+#mI { left: 24px; right: 10px; height: 56px; }
+.q { font-size: 21px; } .q > span { opacity: .72; font-weight: 600; } .q b { margin: 0 10px 0 9px; }
+.q .pill { font-size: 19px; line-height: 36px; padding: 0 10px; border-radius: 18px; } .q .pill:before { margin-right: 5px; border-left-width: 5px; border-right-width: 5px; border-bottom-width: 8px; } .q .pill.dn:before { border-top-width: 8px; border-bottom-width: 0; }
+.coin { width: 24px; height: 24px; line-height: 24px; border-radius: 12px; font-size: 16px; }
+
+/* ── weather now: same thin numerals as the clock ── */
+#now { right: 80px; top: 132px; width: 760px; height: 230px; text-shadow: 0 2px 44px rgba(0,0,0,.5), 0 1px 3px rgba(0,0,0,.28); }
+#wT { right: -6px; top: -16px; font-size: 150px; font-weight: 200; letter-spacing: -6px; line-height: 1.06; }
+#wI { right: 300px; top: -4px; width: 150px; height: 150px; }
+#wP { top: 150px; font-size: 28px; font-weight: 600; letter-spacing: -.3px; } #wP small { font-size: 20px; padding: 4px 13px; }
+#wC { top: 192px; font-size: 24px; font-weight: 600; } #wC span { font-weight: 400; margin-left: 20px; opacity: .9; }
+
+/* ── lower third: three cards on one baseline ── */
+#pr, #weather, #nw { top: 566px; height: 240px; }
+#pr { left: 80px; width: 510px; } #weather { left: 610px; width: 340px; } #nw { left: 970px; width: 870px; }
+#pr:before, #weather:before { position: absolute; left: 36px; top: 24px; z-index: 1; font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: 2.6px; text-transform: uppercase; color: var(--soft); }
+#pr:before { content: "Next prayer"; } #weather:before { content: "Next hours"; }
+
+/* prayer */
+#pN { left: 36px; top: 54px; font-size: 44px; line-height: 54px; font-weight: 600; letter-spacing: -1.2px; }
+#pW { right: 36px; top: 54px; font-size: 44px; line-height: 54px; font-weight: 200; letter-spacing: -1px; }
+#pL { left: 36px; top: 110px; font-size: 22px; line-height: 28px; font-weight: 600; color: var(--acc); opacity: 1; }
+#pBar { left: 36px; right: 36px; top: 24px; left: auto; width: 150px; margin-top: 12px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.22); }
+#pBar span { height: 4px; border-radius: 2px; } #pBar span:after { right: -6px; top: -4px; width: 12px; height: 12px; border-radius: 6px; box-shadow: 0 0 14px var(--acc); }
+#pT { left: 16px; right: 16px; bottom: 16px; } #pT div { padding: 9px 0 9px; border-radius: 22px; }
+#pT i { font-size: 20px; font-weight: 600; color: var(--soft); } #pT b { font-size: 25px; font-weight: 600; margin-top: 2px; letter-spacing: -.3px; }
+#pT .past { opacity: .55; } #pT .nx { background: #fff; color: var(--ink); box-shadow: 0 8px 22px rgba(0,0,0,.25); } #pT .nx i { color: var(--ink); opacity: .7; }
+.ask { margin: 0 0 6px 20px; font-size: 24px; line-height: 60px; border-radius: 30px; color: var(--ink); }
+
+/* hours */
+#wH { left: 16px; right: 16px; top: 64px; height: 110px; } #wH i { font-size: 20px; font-weight: 600; color: var(--soft); opacity: 1; } #wH img { width: 50px; height: 50px; margin: 3px auto 1px; } #wH b { font-size: 25px; font-weight: 600; }
+#wS { left: 36px; right: 36px; top: 180px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.16); } #wS i { display: inline; font-size: 20px; font-weight: 600; color: var(--soft); opacity: 1; margin-right: 10px; } #wS b { display: inline; font-size: 23px; } #wS b small { font-size: 18px; margin-left: 3px; font-weight: 600; }
+
+/* news: the category line is a label, the headline does the talking */
+#nTabs { left: 36px; top: 22px; } #nTabs b { font-size: 20px; font-weight: 700; line-height: 32px; height: 32px; padding: 0; margin-right: 30px; border-radius: 0; letter-spacing: 2.6px; text-transform: uppercase; opacity: .5; }
+#nTabs b.on { background: none; color: #fff; opacity: 1; box-shadow: 0 3px 0 var(--acc); }
+#nT { left: 36px; right: 44px; top: 70px; font-size: 40px; line-height: 48px; height: 96px; font-weight: 600; letter-spacing: -1.1px; }
+#nW { left: 36px; bottom: 30px; font-size: 21px; font-weight: 600; color: var(--soft); opacity: 1; }
+#nP { left: 36px; right: 36px; bottom: 16px; height: 3px; background: rgba(255,255,255,.16); }
+
+/* ── dock: every app keeps its name underneath ── */
+#dock { left: 80px; top: 826px; width: 1760px; height: 178px; border-radius: 44px; }
+#apps { left: 24px; top: 22px; }
+.tile { border-radius: 26px; box-shadow: 0 8px 20px rgba(0,0,0,.28); transition: transform .3s cubic-bezier(.2,.85,.25,1.2), box-shadow .3s ease; }
+.tile:before { border-radius: 26px; background: linear-gradient(165deg, rgba(255,255,255,.26), rgba(255,255,255,0) 44%); box-shadow: inset 1px 1px 0 rgba(255,255,255,.5), inset -1px -1px 0 rgba(255,255,255,.18); }
+#apps .tile { height: 104px; }
+#apps .tile span { left: -14px; right: -14px; top: 113px; font-size: 20px; line-height: 26px; font-weight: 600; opacity: .7; text-shadow: 0 1px 8px rgba(0,0,0,.6); white-space: nowrap; transition: opacity .2s, transform .3s cubic-bezier(.2,.85,.25,1.2); }
+#apps .f.tile { transform: scale(1.1) translate3d(0, -6px, 0); } #apps .f.tile span { opacity: 1; top: 113px; font-size: 20px; font-weight: 700; transform: translate3d(0, 3px, 0) scale(.91); }
+
+/* ── arcade waits one press below ── */
+#shelf { left: 80px; top: 1120px; }
+#shelf h2 { position: absolute; left: 0; top: -102px; margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: 2.6px; text-transform: uppercase; color: #fff; opacity: .78; white-space: nowrap; text-shadow: 0 1px 10px rgba(0,0,0,.7); }
+#shelf h2:after { content: ""; display: inline-block; width: 9px; height: 9px; margin-left: 14px; vertical-align: 5px; border-right: 3px solid #fff; border-bottom: 3px solid #fff; transform: rotate(45deg); animation: nudge 1.8s ease-in-out infinite alternate; }
+@keyframes nudge { from { transform: translate3d(0, -2px, 0) rotate(45deg); } to { transform: translate3d(0, 4px, 0) rotate(45deg); } }
+.arcade #rows { transform: translate3d(0, -576px, 0); }
+#hint { display: none; }
+#credit { right: 80px; top: 1018px; font-size: 20px; line-height: 28px; opacity: .72; } .idle #credit { top: 1018px; opacity: .9; }
+
+/* ── the other screens take the same type and edges ── */
+.view h2 { left: 80px; top: 56px; font-size: 60px; font-weight: 600; letter-spacing: -2px; }
+.box h3, #ipA h4 { font-size: 20px; font-weight: 700; letter-spacing: 2.6px; text-transform: uppercase; color: var(--soft); opacity: 1; }
+.wbtn, #ipX { font-weight: 600; background: rgba(255,255,255,.16); box-shadow: inset 1px 1px 0 rgba(255,255,255,.45), inset 0 0 0 1px rgba(255,255,255,.1); transition: transform .25s cubic-bezier(.2,.85,.25,1.2), background .2s; }
+.wbtn.f, #ipX.f, #ipGo.f, #doGo.f { color: var(--ink); box-shadow: 0 0 0 9px rgba(255,255,255,.14), 0 0 50px var(--acc); transform: scale(1.04); }
+.grow.f, .crow.f, .seg b.f, #nTabs b.on, #nT2 b.on { color: var(--ink); } #nTabs b.on { color: #fff; }
+.set u, .pc em { font-size: 20px; } .set.on u { background: rgba(110,231,164,.2); color: var(--up); box-shadow: inset 0 0 0 1px rgba(110,231,164,.34); } .pc em.azan { background: rgba(110,231,164,.2); color: var(--up); box-shadow: inset 0 0 0 1px rgba(110,231,164,.34); }
+#fT { font-weight: 200; letter-spacing: -7px; } #azN { font-weight: 600; } #azT { font-weight: 200; }
+.stock .pill { width: 132px; }
+#toast span { color: var(--ink); font-size: 26px; padding: 18px 40px; }
+
+/* ── opening: the screen builds from the picture forward ── */
+@keyframes settle { from { opacity: 0; transform: translate3d(0, 26px, 0); } to { opacity: 1; transform: none; } }
+@keyframes arrive { from { opacity: 0; transform: translate3d(0, -14px, 0); } to { opacity: 1; transform: none; } }
+#clock { animation: arrive .9s .05s cubic-bezier(.2,.8,.2,1) backwards; } #now { animation: arrive .9s .15s cubic-bezier(.2,.8,.2,1) backwards; }
+#mk { animation: arrive .8s .25s cubic-bezier(.2,.8,.2,1) backwards; }
+#pr { animation: settle .8s .3s cubic-bezier(.2,.8,.2,1) backwards; } #weather { animation: settle .8s .38s cubic-bezier(.2,.8,.2,1) backwards; } #nw { animation: settle .8s .46s cubic-bezier(.2,.8,.2,1) backwards; } #dock { animation: settle .8s .56s cubic-bezier(.2,.8,.2,1) backwards; }
+@media (prefers-reduced-motion: reduce) { #clock, #now, #shelf h2:after { animation: none; } }
