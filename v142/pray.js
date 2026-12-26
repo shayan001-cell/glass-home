@@ -95,6 +95,17 @@ var Pray = (function () {
     a.onloadedmetadata = function () { own = u; page(); box('readwrite', function (s) { return s.put(file, 'own'); }).then(function () { hooks.toast('Your azan is saved on this device'); }, function () { hooks.toast('Your azan is set until you close this page'); }); }; a.src = u;
   }
   function stop() { au.pause(); au.removeAttribute('src'); }
+  /* Some engines only let audio start after the viewer has pressed a key or clicked. We "unlock" the
+     player on the first such gesture by playing a scrap of silence, so the azan can sound on its own later. */
+  var primed = false;
+  function prime() {
+    if (primed) return; primed = true;
+    try {
+      au.muted = true; au.src = 'data:audio/wav;base64,UklGRjIAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQ4AAAAAAAAAAAAAAAAAAAAAAA==';
+      var fin = function () { try { au.pause(); } catch (e) {} au.muted = false; au.removeAttribute('src'); };
+      var p = au.play(); if (p && p.then) p.then(fin, function () { au.muted = false; au.removeAttribute('src'); }); else setTimeout(fin, 0);
+    } catch (e) { au.muted = false; }
+  }
   function sing() { state.sound = 'on'; au.src = src(); au.currentTime = 0; var p = au.play(); if (p && p.catch) p.catch(function (e) { if (!state) return; state.sound = e.name === 'NotAllowedError' ? 'wait' : 'none'; buttons(); }); }
   au.onended = function () { if (state) { state.sound = 'done'; state.since = Date.now(); buttons(); } };
   au.onerror = function () { if (state && au.getAttribute('src')) { state.sound = 'none'; buttons(); } };
@@ -136,7 +147,9 @@ var Pray = (function () {
     TV.ask('/alarm?at=' + L.join()).then(function (r) { if (state && !state.held && !state.trial && r.last && now - r.fired < 120000) { state.held = { name: r.last, verb: 'watching', app: r.last }; buttons(); } }).catch(function () {});
   }
   function start(h) {
-    hooks = h; keep(); ring(); setInterval(ring, 8000); document.addEventListener('visibilitychange', function () { if (!document.hidden) { tick(); ring(); } }); BTN.forEach(function (b, i) { $(b).onclick = function () { press(i); }; }); $('pvFile').onchange = function () { var f = this.files[0]; this.value = ''; pickOwn(f); };
+    hooks = h; keep(); ring(); setInterval(ring, 8000);
+    var once = function () { prime(); document.removeEventListener('keydown', once, true); document.removeEventListener('click', once, true); };
+    document.addEventListener('keydown', once, true); document.addEventListener('click', once, true); document.addEventListener('visibilitychange', function () { if (!document.hidden) { tick(); ring(); } }); BTN.forEach(function (b, i) { $(b).onclick = function () { press(i); }; }); $('pvFile').onchange = function () { var f = this.files[0]; this.value = ''; pickOwn(f); };
     try { box('readonly', function (s) { return s.get('own'); }).then(function (f) { if (f) own = URL.createObjectURL(f); }, function () {}); } catch (e) {} tick(); setInterval(tick, 1000); Info.onchange(function () { shown = ''; tick(); });
   }
   return { start: start, active: function () { return !!state; }, key: key, move: move, page: page, calc: calc, times: function () { return dayOf(0); }, next: next, state: function () { return state && { step: state.step, i: state.i, sound: state.sound, held: state.held && state.held.name, playing: !au.paused }; } };

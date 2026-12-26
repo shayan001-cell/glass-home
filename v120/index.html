@@ -14,5 +14,5 @@
     get(to, function (page) { if (page.indexOf("GH_BUILD = '" + v + "'") > 0) location.replace(to); });
   }
   get('https://raw.githubusercontent.com/' + repo[1] + '/main/package.json?t=' + Date.now(), function (txt) { var v = ''; try { v = JSON.parse(txt).version; } catch (e) {} go(v || fallback); });
-})('0.0.0', '2.0.1');
+})('0.0.0', '2.0.2');
 </script></body></html>
