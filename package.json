@@ -1,10 +1,10 @@
 {
   "name": "glass-home",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Glass-style home screen: clock, prayer times, weather, news, apps, IPTV and arcade games.",
   "packageType": "app",
   "appName": "Glass Home",
-  "appPath": "v200/index.html",
+  "appPath": "v201/index.html",
   "serviceFile": "service.js",
   "keys": [
     "MediaPlayPause",
